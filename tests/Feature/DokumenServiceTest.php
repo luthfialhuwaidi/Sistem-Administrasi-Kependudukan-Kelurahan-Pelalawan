@@ -216,4 +216,33 @@ class DokumenServiceTest extends TestCase
         $this->assertSame(1, $this->layanan->bersihkanSementara());
         Storage::disk('dokumen')->assertDirectoryEmpty('tmp');
     }
+        public function test_lampirkan_dapat_mempertahankan_file_sementara(): void
+    {
+        $p = $this->buatPengajuan();
+        $syarat = $this->persyaratan($p);
+        $token = $this->token($syarat);
+
+        $this->layanan->lampirkan($p, $syarat, $token, null, false);
+
+        $this->assertCount(1, Storage::disk('dokumen')->allFiles('tmp'));
+
+        $this->layanan->hapusSementara($token);
+
+        Storage::disk('dokumen')->assertDirectoryEmpty('tmp');
+    }
+
+    public function test_hapus_berkas_pengajuan_dan_hapus_sementara_dengan_token_rusak(): void
+    {
+        $p = $this->buatPengajuan();
+        $syarat = $this->persyaratan($p);
+
+        $dokumen = $this->layanan->lampirkan($p, $syarat, $this->token($syarat));
+        Storage::disk('dokumen')->assertExists($dokumen->path);
+
+        $this->layanan->hapusBerkasPengajuan($p->id);
+        Storage::disk('dokumen')->assertMissing($dokumen->path);
+
+        $this->layanan->hapusSementara('bukan-token'); // tidak boleh melempar error
+        $this->assertTrue(true);
+    }
 }

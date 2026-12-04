@@ -28,8 +28,13 @@ class DokumenService
     ];
 
     private const KOLOM_HASIL_AI = [
-        'status_proses', 'label', 'confidence', 'probabilitas',
-        'model_version', 'inference_ms', 'rekomendasi',
+        'status_proses',
+        'label',
+        'confidence',
+        'probabilitas',
+        'model_version',
+        'inference_ms',
+        'rekomendasi',
     ];
 
     /**
@@ -75,11 +80,13 @@ class DokumenService
      *
      * @param  array<string, mixed>|null  $hasilAnalisis  hasil CNN (jika sudah ada)
      */
+
     public function lampirkan(
         Pengajuan $pengajuan,
         PersyaratanSurat $persyaratan,
         string $token,
         ?array $hasilAnalisis = null,
+        bool $hapusSementara = true,
     ): DokumenPengajuan {
         $data = $this->bacaToken($token, $persyaratan);
 
@@ -91,8 +98,17 @@ class DokumenService
         $pathAkhir = null;
 
         try {
-            $dokumen = DB::transaction(function () use ($pengajuan, $persyaratan, $data, $hasilAnalisis, $disk, &$pathAkhir): DokumenPengajuan {
-                $terkini = Pengajuan::query()->lockForUpdate()->findOrFail($pengajuan->id);
+            $dokumen = DB::transaction(function () use (
+                $pengajuan,
+                $persyaratan,
+                $data,
+                $hasilAnalisis,
+                $disk,
+                &$pathAkhir
+            ): DokumenPengajuan {
+                $terkini = Pengajuan::query()
+                    ->lockForUpdate()
+                    ->findOrFail($pengajuan->id);
 
                 if (! in_array($terkini->status, self::STATUS_BOLEH_UNGGAH, true)) {
                     throw DokumenException::statusTidakMengizinkan($terkini->status);
@@ -104,10 +120,13 @@ class DokumenService
 
                 $versi = ((int) (clone $riwayat)->max('versi')) + 1;
 
-                // Nonaktifkan dulu, baru sisipkan yang baru (constraint satu-aktif).
-                (clone $riwayat)->where('aktif', true)->update(['aktif' => false]);
+                // Nonaktifkan dokumen lama sebelum menyisipkan dokumen baru.
+                (clone $riwayat)
+                    ->where('aktif', true)
+                    ->update(['aktif' => false]);
 
                 $pathAkhir = "pengajuan/{$terkini->id}/" . basename($data['path']);
+
                 $disk->copy($data['path'], $pathAkhir);
 
                 $dokumen = DokumenPengajuan::create([
@@ -123,13 +142,16 @@ class DokumenService
                 ]);
 
                 if ($hasilAnalisis !== null) {
-                    $dokumen->hasilAnalisis()->create(Arr::only($hasilAnalisis, self::KOLOM_HASIL_AI));
+                    $dokumen->hasilAnalisis()->create(
+                        Arr::only($hasilAnalisis, self::KOLOM_HASIL_AI)
+                    );
                 }
 
                 return $dokumen;
             });
         } catch (Throwable $e) {
-            // Gagal: hapus salinan akhir; file tmp tetap ada sehingga token masih bisa dipakai ulang.
+            // Jika gagal, hapus salinan akhir.
+            // File sementara tetap tersedia agar token bisa digunakan kembali.
             if ($pathAkhir !== null && $disk->exists($pathAkhir)) {
                 $disk->delete($pathAkhir);
             }
@@ -137,7 +159,10 @@ class DokumenService
             throw $e;
         }
 
-        $disk->delete($data['path']);
+        // Hapus file sementara hanya jika diminta.
+        if ($hapusSementara) {
+            $disk->delete($data['path']);
+        }
 
         return $dokumen;
     }
@@ -147,6 +172,28 @@ class DokumenService
      *
      * @return Collection<int, PersyaratanSurat>
      */
+    /** Hapus file sementara milik sebuah token (dipanggil setelah pengajuan berhasil dibuat). */
+    public function hapusSementara(string $token): void
+    {
+        try {
+            $data = json_decode(Crypt::decryptString($token), true, 512, JSON_THROW_ON_ERROR);
+        } catch (DecryptException | JsonException) {
+            return;
+        }
+
+        $path = is_array($data) ? ($data['path'] ?? null) : null;
+
+        if (is_string($path) && str_starts_with($path, 'tmp/') && ! str_contains($path, '..')) {
+            $this->disk()->delete($path);
+        }
+    }
+
+    /** Bersihkan berkas akhir suatu pengajuan yang gagal dibuat (transaksi dibatalkan). */
+    public function hapusBerkasPengajuan(int $pengajuanId): void
+    {
+        $this->disk()->deleteDirectory("pengajuan/{$pengajuanId}");
+    }
+
     public function persyaratanWajibBelumTerpenuhi(Pengajuan $pengajuan): Collection
     {
         $terpenuhi = $pengajuan->dokumenAktif()->pluck('persyaratan_id');

@@ -1,0 +1,56 @@
+:root {
+    --siap-utama: #0f5c4d;
+    --siap-utama-gelap: #0a4136;
+    --siap-aksen: #f2b705;
+}
+
+.siap-navbar { background: var(--siap-utama); }
+.siap-sub { font-size: .7rem; opacity: .85; }
+
+.hero {
+    background: linear-gradient(135deg, var(--siap-utama), var(--siap-utama-gelap));
+    color: #fff;
+}
+
+.btn-siap {
+    background: var(--siap-aksen);
+    border: 0;
+    color: #1d1d1d;
+    font-weight: 600;
+}
+.btn-siap:hover, .btn-siap:focus { background: #d9a504; color: #1d1d1d; }
+
+.btn-outline-siap {
+    border: 1px solid var(--siap-utama);
+    color: var(--siap-utama);
+}
+.btn-outline-siap:hover { background: var(--siap-utama); color: #fff; }
+
+.kartu-layanan { transition: transform .15s ease, box-shadow .15s ease; }
+.kartu-layanan:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .12); }
+
+.langkah-nomor {
+    align-items: center;
+    background: var(--siap-utama);
+    border-radius: 50%;
+    color: #fff;
+    display: inline-flex;
+    font-weight: 700;
+    height: 2.5rem;
+    justify-content: center;
+    width: 2.5rem;
+}
+
+.kode-akses {
+    font-family: ui-monospace, Consolas, "Courier New", monospace;
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: .1em;
+    word-break: break-all;
+}
+
+.text-siap { color: var(--siap-utama); }
+
+@media print {
+    .no-print { display: none !important; }
+}
