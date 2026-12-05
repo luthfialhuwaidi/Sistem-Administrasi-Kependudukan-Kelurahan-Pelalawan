@@ -5,6 +5,7 @@ use App\Http\Controllers\Web\LayananController;
 use App\Http\Controllers\Web\PengajuanController;
 use App\Http\Controllers\Web\UnggahController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Petugas\DokumenUnduhController;
 
 Route::get('/', BerandaController::class)->name('beranda');
 
@@ -18,3 +19,4 @@ Route::post('/layanan/{slug}/unggah', [UnggahController::class, 'store'])
     ->middleware('throttle:unggah')->name('pengajuan.unggah');
 
 Route::get('/pengajuan/berhasil', [PengajuanController::class, 'berhasil'])->name('pengajuan.berhasil');
+Route::get('/petugas/dokumen/{dokumen}', DokumenUnduhController::class)->name('petugas.dokumen.unduh');

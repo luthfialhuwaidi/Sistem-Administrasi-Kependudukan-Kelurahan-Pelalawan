@@ -14,6 +14,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\MembuatDataUji;
 use Tests\TestCase;
+use App\Models\CatatanPerbaikan;
 
 class StatusServiceTest extends TestCase
 {
@@ -163,5 +164,23 @@ class StatusServiceTest extends TestCase
 
         $this->expectException(StatusException::class);
         $this->layanan->catatPengajuanBaru($p);
+    }
+
+        public function test_minta_perbaikan_membuat_catatan_dan_diperbaiki_menandainya_terpenuhi(): void
+    {
+        $petugas = $this->buatPetugas();
+        $p = $this->buatPengajuan(['status' => StatusPengajuan::DalamPemeriksaan]);
+
+        $this->layanan->ubah($p, StatusPengajuan::PerluPerbaikan, $petugas, 'KTP kurang jelas.');
+
+        $catatan = CatatanPerbaikan::where('pengajuan_id', $p->id)->firstOrFail();
+        $this->assertSame('KTP kurang jelas.', $catatan->isi);
+        $this->assertFalse($catatan->sudah_dipenuhi);
+        $this->assertEquals($petugas->id, $catatan->user_id);
+
+        $this->layanan->ubah($p, StatusPengajuan::Diperbaiki);
+
+        $this->assertTrue($catatan->fresh()->sudah_dipenuhi);
+        $this->assertNotNull($catatan->fresh()->dipenuhi_at);
     }
 }

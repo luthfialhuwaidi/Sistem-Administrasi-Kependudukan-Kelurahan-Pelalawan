@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\StatusPengajuan;
 use App\Exceptions\StatusException;
 use App\Models\AuditLog;
+use App\Models\CatatanPerbaikan;
 use App\Models\HistoriStatus;
 use App\Models\Pengajuan;
 use App\Models\User;
@@ -93,6 +94,22 @@ class StatusService
                 'user_id' => $petugas?->id,
                 'catatan' => $catatan,
             ]);
+
+            // Catatan untuk pemohon: dibuat saat diminta perbaikan, ditandai terpenuhi saat diperbaiki.
+            if ($tujuan === StatusPengajuan::PerluPerbaikan && $petugas !== null) {
+                CatatanPerbaikan::create([
+                    'pengajuan_id' => $terkini->id,
+                    'user_id' => $petugas->id,
+                    'isi' => $catatan,
+                ]);
+            }
+
+            if ($tujuan === StatusPengajuan::Diperbaiki) {
+                CatatanPerbaikan::query()
+                    ->where('pengajuan_id', $terkini->id)
+                    ->where('sudah_dipenuhi', false)
+                    ->update(['sudah_dipenuhi' => true, 'dipenuhi_at' => now()]);
+            }
 
             $this->catatAudit('status.ubah', $terkini, $petugas, [
                 'dari' => $dari->value,

@@ -12,6 +12,28 @@ enum StatusPengajuan: string
     case Selesai = 'selesai';
     case Ditolak = 'ditolak';
 
+        /** Mengubah nilai apa pun (enum atau string) menjadi enum; null jika tidak dikenal. */
+    public static function dari(mixed $nilai): ?self
+    {
+        if ($nilai instanceof self) {
+            return $nilai;
+        }
+
+        return is_string($nilai) ? self::tryFrom($nilai) : null;
+    }
+
+    /** @return array<string, string> [nilai => label], untuk filter dan pilihan */
+    public static function opsi(): array
+    {
+        $hasil = [];
+
+        foreach (self::cases() as $status) {
+            $hasil[$status->value] = $status->label();
+        }
+
+        return $hasil;
+    }
+
     public function label(): string
     {
         return match ($this) {

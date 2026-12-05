@@ -11,9 +11,9 @@ use Illuminate\Support\Str;
 
 trait MembuatDataUji
 {
-    protected function buatPetugas(): User
+        protected function buatPetugas(): User
     {
-        return User::factory()->create();
+        return User::factory()->create(['is_active' => true]);
     }
 
     /** Butuh JenisSuratSeeder sudah dijalankan. */
