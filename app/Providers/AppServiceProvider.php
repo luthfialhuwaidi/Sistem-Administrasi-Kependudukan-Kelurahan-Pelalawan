@@ -24,5 +24,8 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by($request->ip()),
             Limit::perHour(20)->by($request->ip()),
         ]);
+
+        // Pelacakan: dibatasi per IP (pembatasan per nomor pengajuan ada di AksesService).
+        RateLimiter::for('lacak', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
     }
 }
