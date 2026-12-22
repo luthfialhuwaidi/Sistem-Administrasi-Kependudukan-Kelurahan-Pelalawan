@@ -2,67 +2,55 @@
 
 namespace App\Http\Controllers\Web;
 
+use App\Exceptions\DokumenException;
 use App\Http\Controllers\Controller;
 use App\Models\JenisSurat;
-use App\Models\PersyaratanSurat;
+use App\Services\CnnService;
 use App\Services\DokumenService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Throwable;
 
 class UnggahController extends Controller
 {
-    public function store(
-        Request $request,
-        string $slug,
-        DokumenService $dokumenService
-    ): JsonResponse {
-        $jenis = JenisSurat::query()
-            ->where('slug', $slug)
-            ->where('aktif', true)
-            ->first();
-
-        if (! $jenis) {
-            return response()->json([
-                'message' => 'Layanan tidak ditemukan atau tidak aktif.',
-            ], 404);
-        }
+    public function store(Request $request, string $slug, DokumenService $dokumen): JsonResponse
+    {
+        $jenis = JenisSurat::aktif()->where('slug', $slug)->firstOrFail();
 
         $data = $request->validate([
-            'persyaratan_id' => ['required', 'integer', 'min:1'],
+            'persyaratan_id' => ['required', 'integer'],
             'berkas' => ['required', 'file'],
+        ], [
+            'required' => ':attribute wajib diisi.',
+            'integer' => ':attribute tidak valid.',
+            'berkas.file' => 'Berkas tidak valid.',
+            'berkas.uploaded' => 'Berkas gagal diunggah. Ukurannya mungkin melebihi batas server.',
+        ], [
+            'persyaratan_id' => 'Persyaratan',
+            'berkas' => 'Berkas',
         ]);
 
-        $persyaratan = PersyaratanSurat::query()
-            ->where('id', $data['persyaratan_id'])
-            ->where('jenis_surat_id', $jenis->id)
-            ->first();
+        $persyaratan = $jenis->persyaratan()->whereKey($data['persyaratan_id'])->first();
 
-        if (! $persyaratan) {
-            return response()->json([
-                'message' => 'Persyaratan tidak sesuai dengan layanan yang dipilih.',
-            ], 422);
+        if ($persyaratan === null) {
+            return response()->json(['message' => 'Persyaratan tidak dikenali.'], 422);
         }
 
         try {
-            $hasil = $dokumenService->simpanSementara(
-                $persyaratan,
-                $request->file('berkas')
-            );
-
-            return response()->json([
-                'message' => 'Dokumen berhasil diunggah.',
-                'token' => $hasil['token'],
-                'nama_asli' => $hasil['nama_asli'],
-                'mime' => $hasil['mime'],
-                'ukuran' => $hasil['ukuran'],
-            ]);
+            $hasil = $dokumen->simpanSementara($persyaratan, $request->file('berkas'));
+        } catch (DokumenException $e) {
+            // Pesan DokumenException aman ditampilkan ke pemohon.
+            return response()->json(['message' => $e->getMessage()], 422);
         } catch (Throwable $e) {
             report($e);
 
-            return response()->json([
-                'message' => 'Dokumen gagal diunggah. Periksa format dan ukuran berkas.',
-            ], 422);
+            return response()->json(['message' => 'Terjadi kesalahan saat mengunggah. Silakan coba lagi.'], 500);
         }
+
+        return response()->json(
+            Arr::only($hasil, ['token', 'nama_asli', 'ukuran', 'mime'])
+            + ['analisis' => CnnService::ringkas($hasil['analisis'])]
+        );
     }
 }

@@ -60,7 +60,15 @@ document.querySelectorAll('[data-unggah]').forEach((blok) => {
             }
 
             token.value = hasil.token;
-            tampil(status, 'text-success', `✓ ${hasil.nama_asli} (${format(hasil.ukuran)}) berhasil diunggah.`);
+            const info = `✓ ${hasil.nama_asli} (${format(hasil.ukuran)}) berhasil diunggah.`;
+            const a = hasil.analisis;
+
+            if (!a || a.layak) {
+                tampil(status, 'text-success', a ? `${info} ${a.pesan}` : info);
+            } else {
+                // Rekomendasi saja: pemohon boleh mengganti berkas atau tetap mengirim.
+                tampil(status, 'text-warning-emphasis', `${info} ⚠ ${a.pesan}`);
+            }
         } catch {
             input.value = '';
             tampil(status, 'text-danger', 'Koneksi bermasalah. Silakan coba lagi.');

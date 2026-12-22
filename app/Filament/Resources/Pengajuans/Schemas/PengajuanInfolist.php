@@ -56,30 +56,75 @@ class PengajuanInfolist
                         ->columnSpanFull(),
                 ]),
 
+            
             Section::make('Dokumen Persyaratan')
-                ->description('Hasil CNN hanya rekomendasi awal untuk kualitas gambar, bukan verifikasi keaslian atau kebenaran dokumen. Petugas tetap memeriksa isi dokumen.')
+                ->description(
+                    'Hasil CNN hanya rekomendasi awal untuk kualitas gambar, bukan verifikasi keaslian atau kebenaran dokumen. Petugas tetap memeriksa isi dokumen.'
+                )
                 ->schema([
                     RepeatableEntry::make('dokumenAktif')
                         ->hiddenLabel()
-                        ->columns(5)
+                        ->columns(3)
                         ->schema([
-                            TextEntry::make('persyaratan.nama')->label('Persyaratan'),
+                            TextEntry::make('persyaratan.nama')
+                                ->label('Persyaratan'),
+
                             TextEntry::make('nama_asli')
                                 ->label('Berkas (klik untuk membuka)')
                                 ->color('primary')
                                 ->url(fn ($record) => route('petugas.dokumen.unduh', $record))
                                 ->openUrlInNewTab(),
-                            TextEntry::make('versi')->label('Versi')->prefix('v'),
+
+                            TextEntry::make('versi')
+                                ->label('Versi dokumen')
+                                ->prefix('v'),
+
+                            TextEntry::make('hasilTerbaru.status_proses')
+                                ->label('Status analisis')
+                                ->badge()
+                                ->formatStateUsing(fn ($state) => match ($state) {
+                                    'ok' => 'Berhasil',
+                                    'gagal' => 'Gagal',
+                                    default => 'Belum diperiksa',
+                                })
+                                ->color(fn ($state) => match ($state) {
+                                    'ok' => 'success',
+                                    'gagal' => 'danger',
+                                    default => 'gray',
+                                }),
+
                             TextEntry::make('hasilTerbaru.label')
                                 ->label('Hasil CNN')
                                 ->badge()
                                 ->placeholder('Belum diperiksa')
                                 ->formatStateUsing(fn ($state) => self::labelCnn($state))
-                                ->color(fn ($state) => $state === 'good' ? 'success' : 'warning'),
+                                ->color(fn ($state) => match ($state) {
+                                    'good' => 'success',
+                                    'blurry', 'cropped', 'low_light', 'glare' => 'warning',
+                                    default => 'gray',
+                                }),
+
                             TextEntry::make('hasilTerbaru.confidence')
-                                ->label('Keyakinan')
+                                ->label('Keyakinan model')
                                 ->placeholder('-')
-                                ->formatStateUsing(fn ($state) => $state === null ? null : number_format((float) $state * 100, 1) . '%'),
+                                ->formatStateUsing(fn ($state) => $state === null
+                                    ? '-'
+                                    : number_format((float) $state * 100, 1) . '%'),
+
+                            TextEntry::make('hasilTerbaru.model_version')
+                                ->label('Versi model CNN')
+                                ->placeholder('-'),
+
+                            TextEntry::make('hasilTerbaru.inference_ms')
+                                ->label('Waktu analisis')
+                                ->formatStateUsing(fn ($state) => $state === null
+                                    ? '-'
+                                    : $state . ' ms'),
+
+                            TextEntry::make('hasilTerbaru.rekomendasi')
+                                ->label('Rekomendasi CNN')
+                                ->placeholder('Belum ada rekomendasi')
+                                ->columnSpanFull(),
                         ]),
                 ]),
 

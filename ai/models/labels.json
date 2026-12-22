@@ -1,0 +1,12 @@
+{
+  "versi": "v1",
+  "kelas": [
+    "good",
+    "blurry",
+    "cropped",
+    "low_light",
+    "glare"
+  ],
+  "ukuran": 192,
+  "berkas_onnx": "siap_cnn_v1.onnx"
+}

@@ -14,6 +14,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\Concerns\MembuatDataUji;
 use Tests\TestCase;
+use App\Services\CnnService;
 
 class DokumenServiceTest extends TestCase
 {
@@ -244,5 +245,45 @@ class DokumenServiceTest extends TestCase
 
         $this->layanan->hapusSementara('bukan-token'); // tidak boleh melempar error
         $this->assertTrue(true);
+    }
+
+        public function test_hasil_cnn_terbawa_token_dan_tersimpan_saat_dilampirkan(): void
+    {
+        $this->mock(CnnService::class, function ($mock): void {
+            $mock->shouldReceive('analisis')->once()->andReturn([
+                'status_proses' => 'ok',
+                'label' => 'blurry',
+                'confidence' => 0.91,
+                'probabilitas' => ['good' => 0.05, 'blurry' => 0.91, 'cropped' => 0.01, 'low_light' => 0.02, 'glare' => 0.01],
+                'model_version' => 'uji',
+                'inference_ms' => 12,
+                'rekomendasi' => 'Gambar terlalu buram.',
+            ]);
+        });
+
+        $layanan = app(DokumenService::class);
+        $p = $this->buatPengajuan();
+        $syarat = $this->persyaratan($p); // KTP: perlu_cek_ai = true
+
+        $hasil = $layanan->simpanSementara($syarat, $this->gambar());
+        $this->assertSame('blurry', $hasil['analisis']['label']);
+
+        $dokumen = $layanan->lampirkan($p, $syarat, $hasil['token']);
+
+        $this->assertSame('blurry', $dokumen->hasilAnalisis()->firstOrFail()->label);
+    }
+
+    public function test_persyaratan_tanpa_cek_ai_tidak_dianalisis(): void
+    {
+        $this->mock(CnnService::class, function ($mock): void {
+            $mock->shouldNotReceive('analisis');
+        });
+
+        $layanan = app(DokumenService::class);
+        $pasFoto = PersyaratanSurat::where('nama', 'Pas foto')->firstOrFail();
+
+        $hasil = $layanan->simpanSementara($pasFoto, $this->gambar('pas.jpg'));
+
+        $this->assertNull($hasil['analisis']);
     }
 }

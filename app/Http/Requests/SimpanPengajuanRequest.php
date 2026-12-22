@@ -51,7 +51,7 @@ class SimpanPengajuanRequest extends FormRequest
         }
 
         foreach ($this->jenis()->persyaratan as $p) {
-            $aturan["dokumen_token.{$p->id}"] = [$p->wajib ? 'required' : 'nullable', 'string', 'max:4000'];
+            $aturan["dokumen_token.{$p->id}"] = [$p->wajib ? 'required' : 'nullable', 'string', 'max:8000'];
         }
 
         return $aturan;

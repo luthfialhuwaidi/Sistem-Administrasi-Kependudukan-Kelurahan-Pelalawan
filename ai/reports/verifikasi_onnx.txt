@@ -1,0 +1,3 @@
+Selisih maksimum Keras vs ONNX: 0.000001
+Kesesuaian prediksi: 100.0%
+Waktu prediksi ONNX per gambar: 12.0 ms

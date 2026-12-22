@@ -1,0 +1,11 @@
+              precision    recall  f1-score   support
+
+        good     0.9592    0.9792    0.9691        48
+      blurry     1.0000    1.0000    1.0000        48
+     cropped     0.9796    1.0000    0.9897        48
+   low_light     1.0000    1.0000    1.0000        48
+       glare     1.0000    0.9583    0.9787        48
+
+    accuracy                         0.9875       240
+   macro avg     0.9878    0.9875    0.9875       240
+weighted avg     0.9878    0.9875    0.9875       240

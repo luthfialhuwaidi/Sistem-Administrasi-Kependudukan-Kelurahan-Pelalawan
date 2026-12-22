@@ -1,0 +1,95 @@
+﻿
+  [30;42;1m PASS [39;49;22m[39m Tests\Unit\ExampleTest[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mthat true is true[39m
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AksesServiceTest[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mkode akses berformat benar dan tanpa karakter ambigu[39m[90m                                                        [39m [90m3.42s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mnomor pengajuan berformat benar[39m[90m                                                                             [39m [90m0.12s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mkode akses tidak tersimpan plaintext[39m[90m                                                                        [39m [90m0.13s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mverifikasi berhasil walau huruf kecil dan tanpa tanda hubung[39m[90m                                                [39m [90m0.14s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mnomor tidak dikenal menghasilkan gagal biasa[39m[90m                                                                [39m [90m0.13s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mgagal menambah hitungan dan berhasil mereset[39m[90m                                                                [39m [90m0.13s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mterkunci setelah lima kali salah dan kode benar pun ditolak[39m[90m                                                 [39m [90m0.17s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90msetelah masa kunci habis akses bisa lagi[39m[90m                                                                    [39m [90m0.16s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mterbitkan ulang mengganti kode dan dicatat di audit[39m[90m                                                         [39m [90m0.17s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\ApiPublikTest[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mdaftar layanan aktif[39m[90m                                                                                        [39m [90m0.21s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mdetail layanan memuat persyaratan[39m[90m                                                                           [39m [90m0.20s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mlayanan tidak ada menghasilkan 404 json[39m[90m                                                                     [39m [90m0.13s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mkesalahan validasi selalu json walau tanpa header accept[39m[90m                                                    [39m [90m0.17s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90malur lengkap ajukan lalu lacak[39m[90m                                                                              [39m [90m0.25s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mpengajuan gagal jika dokumen wajib tidak diunggah[39m[90m                                                           [39m [90m0.17s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mlacak dengan kode salah ditolak 401[39m[90m                                                                         [39m [90m0.17s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mlacak terkunci setelah lima kali salah[39m[90m                                                                      [39m [90m0.21s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mlacak menampilkan catatan perbaikan[39m[90m                                                                         [39m [90m0.14s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\CnnServiceTest[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mfitur dimatikan menghasilkan null[39m[90m                                                                           [39m [90m0.07s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mkeluaran valid dipetakan ke kolom hasil analisis[39m[90m                                                            [39m [90m0.06s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mkeluaran rusak atau tidak sesuai kontrak menjadi gagal[39m[90m                                                      [39m [90m0.05s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mringkasan hanya menandai good sebagai layak[39m[90m                                                                 [39m [90m0.06s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mpython yang tidak ditemukan menjadi gagal bukan error[39m[90m                                                       [39m [90m0.07s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mintegrasi nyata php memanggil predict py[39m[90m                                                                    [39m [90m0.72s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\DokumenServiceTest[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mgambar valid disimpan sementara dengan nama acak[39m[90m                                                            [39m [90m0.29s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mmenolak tipe berkas terlarang[39m[90m                                                                               [39m [90m0.30s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mmenolak berkas yang hanya berpura pura gambar[39m[90m                                                               [39m [90m0.32s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mmenolak berkas terlalu besar[39m[90m                                                                                [39m [90m0.41s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mlampirkan memindahkan file dan menyimpan hasil ai[39m[90m                                                           [39m [90m0.35s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mmengganti dokumen membuat versi baru dan menonaktifkan yang lama[39m[90m                                            [39m [90m0.46s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mtoken hanya bisa dipakai sekali[39m[90m                                                                             [39m [90m0.47s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mtoken untuk persyaratan lain ditolak[39m[90m                                                                        [39m [90m0.36s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mstatus yang tidak mengizinkan menolak dan tidak mengubah apa pun[39m[90m                                            [39m [90m0.35s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mtoken kedaluwarsa ditolak[39m[90m                                                                                   [39m [90m0.38s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mtoken rusak ditolak[39m[90m                                                                                         [39m [90m0.22s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mdaftar persyaratan wajib yang belum terpenuhi[39m[90m                                                               [39m [90m0.26s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mfile sementara kedaluwarsa dibersihkan[39m[90m                                                                      [39m [90m0.42s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mlampirkan dapat mempertahankan file sementara[39m[90m                                                               [39m [90m0.23s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mhapus berkas pengajuan dan hapus sementara dengan token rusak[39m[90m                                               [39m [90m0.26s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mhasil cnn terbawa token dan tersimpan saat dilampirkan[39m[90m                                                      [39m [90m0.33s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mpersyaratan tanpa cek ai tidak dianalisis[39m[90m                                                                   [39m [90m0.28s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\ExampleTest[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mthe application returns a successful response[39m[90m                                                               [39m [90m0.14s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\HalamanPublikTest[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mberanda menampilkan layanan[39m[90m                                                                                 [39m [90m0.15s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mdaftar layanan hanya menampilkan yang aktif[39m[90m                                                                 [39m [90m0.18s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mdetail layanan menampilkan persyaratan[39m[90m                                                                      [39m [90m0.17s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mlayanan nonaktif atau tidak ada menghasilkan 404[39m[90m                                                            [39m [90m0.19s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mform menampilkan field tambahan dan dokumen[39m[90m                                                                 [39m [90m0.27s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90munggah berhasil mengembalikan token[39m[90m                                                                         [39m [90m0.22s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90munggah menolak berkas terlarang[39m[90m                                                                             [39m [90m0.30s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90munggah menolak persyaratan milik layanan lain[39m[90m                                                               [39m [90m0.21s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90malur lengkap pengajuan dan halaman sukses[39m[90m                                                                   [39m [90m0.31s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mhalaman sukses tanpa sesi dialihkan ke beranda[39m[90m                                                              [39m [90m0.36s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mkode di halaman sukses kedaluwarsa setelah 10 menit[39m[90m                                                         [39m [90m0.29s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mvalidasi menolak nik salah dan dokumen wajib kosong[39m[90m                                                         [39m [90m0.22s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mpersetujuan data wajib[39m[90m                                                                                      [39m [90m0.22s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mfield tambahan wajib diisi[39m[90m                                                                                  [39m [90m0.16s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mpengiriman pengajuan dibatasi per menit[39m[90m                                                                     [39m [90m0.21s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\PanelAdminPengajuanTest[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mtamu tidak bisa membuka panel pengajuan[39m[90m                                                                     [39m [90m0.17s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mpetugas nonaktif ditolak masuk panel[39m[90m                                                                        [39m [90m0.17s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mpetugas aktif melihat daftar pengajuan[39m[90m                                                                      [39m [90m0.56s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mdetail menyamarkan nik dan no kk[39m[90m                                                                            [39m [90m0.46s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90munduh dokumen ditolak untuk tamu[39m[90m                                                                            [39m [90m0.26s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90munduh dokumen ditolak untuk petugas nonaktif[39m[90m                                                                [39m [90m0.30s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mpetugas aktif bisa membuka dokumen dan tercatat di audit[39m[90m                                                    [39m [90m0.23s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mdokumen yang filenya hilang menghasilkan 404[39m[90m                                                                [39m [90m0.19s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mpolicy hanya mengizinkan melihat[39m[90m                                                                            [39m [90m0.17s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90maksi mulai periksa mengubah status lewat service[39m[90m                                                            [39m [90m0.41s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mminta perbaikan wajib catatan dan membuat catatan perbaikan[39m[90m                                                 [39m [90m0.46s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mstatus akhir tidak menampilkan aksi perubahan[39m[90m                                                               [39m [90m0.18s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mmenampilkan identitas tercatat di audit[39m[90m                                                                     [39m [90m0.40s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\PengajuanServiceTest[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mpengajuan dibuat lengkap dengan dokumen histori dan kode yang valid[39m[90m                                         [39m [90m0.28s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mdokumen wajib yang kurang membatalkan pengajuan[39m[90m                                                             [39m [90m0.34s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mkegagalan di tengah membatalkan semuanya dan membersihkan berkas[39m[90m                                            [39m [90m0.27s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mlayanan nonaktif ditolak[39m[90m                                                                                    [39m [90m0.19s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mpersyaratan dari layanan lain ditolak[39m[90m                                                                       [39m [90m0.20s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mstatus awal tidak bisa diisi dari data masukan[39m[90m                                                              [39m [90m0.25s[39m  

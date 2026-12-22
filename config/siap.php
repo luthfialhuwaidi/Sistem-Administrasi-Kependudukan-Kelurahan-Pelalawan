@@ -12,6 +12,13 @@ return [
         'durasi_kunci_menit' => 15,
     ],
 
+    'cnn' => [
+        'aktif' => env('SIAP_CNN_AKTIF', true),
+        'python' => env('SIAP_CNN_PYTHON', base_path('ai/.venv/Scripts/python.exe')),
+        'script' => env('SIAP_CNN_SCRIPT', base_path('ai/predict.py')),
+        'timeout' => (int) env('SIAP_CNN_TIMEOUT', 30),
+    ],
+
     'dokumen' => [
         'disk' => 'dokumen',
         'maks_kb' => 5120,
