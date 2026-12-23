@@ -36,6 +36,7 @@
     <div class="d-flex gap-2 no-print">
         <button type="button" class="btn btn-siap" onclick="window.print()">Cetak</button>
         <a href="{{ route('beranda') }}" class="btn btn-outline-secondary">Kembali ke Beranda</a>
+        <a href="{{ route('lacak.form') }}" class="btn btn-outline-siap">Lacak Pengajuan</a>
     </div>
 </div>
 @endsection

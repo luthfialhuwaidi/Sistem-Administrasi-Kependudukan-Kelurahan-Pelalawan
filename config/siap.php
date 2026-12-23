@@ -30,5 +30,10 @@ return [
         ],
         'tmp_berlaku_jam' => 24,
     ],
+        'pesan' => [
+        // Alamat website yang bisa dibuka pemohon dari ponselnya (dipakai di tautan pesan WhatsApp).
+        // Saat demo satu Wi-Fi, contoh: http://192.168.1.25:8000 . Kosong = pakai alamat saat ini.
+        'url_publik' => env('SIAP_URL_PUBLIK'),
+    ],
 
 ];

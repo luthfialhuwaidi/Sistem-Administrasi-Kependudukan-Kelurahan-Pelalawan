@@ -22,4 +22,14 @@ final class PengajuanException extends DomainException
     {
         return new self('Dokumen wajib belum lengkap: ' . implode(', ', $nama) . '.');
     }
+
+        public static function perbaikanKosong(): self
+    {
+        return new self('Pilih minimal satu dokumen pengganti.');
+    }
+
+    public static function tidakPerluPerbaikan(): self
+    {
+        return new self('Pengajuan ini tidak sedang meminta perbaikan.');
+    }
 }

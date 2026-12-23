@@ -6,6 +6,7 @@ use App\Enums\StatusPengajuan;
 use App\Exceptions\StatusException;
 use App\Filament\Resources\Pengajuans\PengajuanResource;
 use App\Models\AuditLog;
+use App\Services\PesanPemohon;
 use App\Services\StatusService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
@@ -25,6 +26,7 @@ class ViewPengajuan extends ViewRecord
             $this->aksiStatus('setujui', 'Setujui', StatusPengajuan::Disetujui, 'success', Heroicon::OutlinedCheckCircle),
             $this->aksiStatus('tolak', 'Tolak', StatusPengajuan::Ditolak, 'danger', Heroicon::OutlinedXCircle),
             $this->aksiStatus('selesai', 'Tandai Selesai', StatusPengajuan::Selesai, 'success', Heroicon::OutlinedFlag),
+            $this->aksiKirimWa(),
             $this->aksiTampilkanIdentitas(),
         ];
     }
@@ -72,11 +74,28 @@ class ViewPengajuan extends ViewRecord
 
                 $this->record->refresh();
 
+                $ajakan = app(PesanPemohon::class)->tautanWa($this->record) !== null
+                    ? 'Beri tahu pemohon lewat tombol "Kirim WhatsApp ke Pemohon".'
+                    : null;
+
                 Notification::make()
                     ->title("Status diubah menjadi '{$tujuan->label()}'")
+                    ->body($ajakan)
                     ->success()
                     ->send();
             });
+    }
+
+    /** Membuka WhatsApp dengan pesan siap kirim ke pemohon. Lewat route khusus agar tercatat di audit. */
+    private function aksiKirimWa(): Action
+    {
+        return Action::make('kirim_wa')
+            ->label('Kirim WhatsApp ke Pemohon')
+            ->icon(Heroicon::OutlinedChatBubbleLeftRight)
+            ->color('success')
+            ->visible(fn (): bool => app(PesanPemohon::class)->tautanWa($this->record) !== null)
+            ->url(fn (): string => route('petugas.pengajuan.wa', $this->record))
+            ->openUrlInNewTab();
     }
 
     /** Membuka NIK dan No. KK utuh. Setiap pembukaan tercatat di audit log. */

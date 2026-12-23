@@ -93,4 +93,17 @@ enum StatusPengajuan: string
     {
         return in_array($this, [self::PerluPerbaikan, self::Ditolak], true);
     }
+        /** Keterangan singkat untuk pemohon di halaman pelacakan. */
+    public function keteranganPemohon(): string
+    {
+        return match ($this) {
+            self::Diajukan => 'Pengajuan Anda sudah kami terima dan menunggu diperiksa petugas.',
+            self::DalamPemeriksaan => 'Petugas sedang memeriksa pengajuan dan dokumen Anda.',
+            self::PerluPerbaikan => 'Ada hal yang perlu Anda perbaiki. Baca catatan petugas di bawah, lalu ganti dokumen yang diminta.',
+            self::Diperbaiki => 'Perbaikan Anda sudah kami terima dan menunggu diperiksa ulang.',
+            self::Disetujui => 'Pengajuan Anda disetujui dan surat sedang diproses sesuai prosedur kelurahan.',
+            self::Selesai => 'Proses pengajuan Anda telah selesai. Silakan hubungi Kelurahan Pelalawan untuk pengambilan surat.',
+            self::Ditolak => 'Pengajuan Anda tidak dapat diproses. Lihat alasannya di bawah.',
+        };
+    }
 }

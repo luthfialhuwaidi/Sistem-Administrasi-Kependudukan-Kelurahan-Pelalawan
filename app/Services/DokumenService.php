@@ -202,6 +202,19 @@ class DokumenService
             ->orderBy('urutan')
             ->get();
     }
+        /**
+     * Hapus berkas akhir tertentu (dipakai saat perbaikan gagal di tengah jalan).
+     *
+     * @param  array<int, string>  $paths
+     */
+    public function hapusBerkas(array $paths): void
+    {
+        foreach ($paths as $path) {
+            if (is_string($path) && str_starts_with($path, 'pengajuan/') && ! str_contains($path, '..')) {
+                $this->disk()->delete($path);
+            }
+        }
+    }
 
     /** Hapus file sementara yang sudah lewat masa berlaku. Mengembalikan jumlah yang dihapus. */
     public function bersihkanSementara(): int
